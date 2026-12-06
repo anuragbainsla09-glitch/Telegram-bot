@@ -10,7 +10,7 @@ os.makedirs(DOWNLOAD_DIR, exist_ok=True)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "Bhai link bhej de 🔥\nMain video nikal ke bhej dunga.\n\nNote: 50MB se badi video nahi bhej paunga."
+        "Bhai link bhej de 🔥\nMain video nikal ke bhej dunga.\n\nNote: 50MB se badi video bhej paunga."
     )
 
 async def download_video(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -35,7 +35,7 @@ async def download_video(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         # Agar file 50MB se badi hai to skip
         if os.path.getsize(file_path) > 50 * 1024 * 1024:
-            await msg.edit_text("Bhai ye video 50MB se badi hai, Telegram allow nahi karta.")
+            await msg.edit_text("Bhai ye video 50MB se badi hai, Telegram allow karta hai.")
             os.remove(file_path)
             return
 
